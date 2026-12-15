@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard Quiz App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Flashcard Quiz<small>Study smarter, one card at a time</small></h1>
+  <div style="display:flex;gap:8px">
+    <button class="btn-ghost" id="manageBtn">Manage cards</button>
+    <button class="btn-primary" id="addBtn">+ Add card</button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="editor">
+  <h2 id="editorTitle">Add flashcard</h2>
+  <label for="qIn">Question (front)</label>
+  <textarea id="qIn" placeholder="e.g. What is overfitting?"></textarea>
+  <label for="aIn">Answer (back)</label>
+  <textarea id="aIn" placeholder="e.g. When a model memorises training data and fails on new data."></textarea>
+  <div class="err" id="err"></div>
+  <div class="actions"><button class="btn-ghost" id="cancelBtn">Cancel</button><button class="btn-primary" id="saveBtn">Save card</button></div>
+</dialog>
+
+<dialog id="manager">
+  <h2>Manage cards</h2>
+  <div class="list" id="list"></div>
+  <div class="actions"><button class="btn-ghost" id="closeMgr">Close</button></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

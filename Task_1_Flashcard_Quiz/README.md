@@ -1,38 +1,22 @@
-Task 1 – Flashcard Quiz App
+# Flashcard Quiz App
 
-Project Overview
+A clean, responsive flashcard app for studying, built with HTML, CSS and vanilla JavaScript. Created for the CodeAlpha App Development Internship (Task 1).
 
-Flashcard Quiz App is an interactive learning application developed as part of the CodeAlpha App Development Internship. It helps users improve their knowledge through flashcards and self-assessment.
+## Features
+- Question on the front, answer on the back with a **Show Answer** button (3D flip animation)
+- **Next** and **Previous** navigation with a progress bar
+- **Add, edit and delete** flashcards
+- Shuffle cards and keyboard shortcuts (Left/Right arrows, Space)
+- Data saved in the browser with localStorage
+- Fully responsive, works on mobile and desktop
 
-Features
+## How to run
+Open `index.html` in any modern browser. No installation needed.
 
-- Interactive flashcards
-- Question and answer functionality
-- User-friendly interface
-- Responsive design
-- Easy navigation
-- Instant learning experience
+## Project structure
+- `index.html` - page structure
+- `style.css` - styling
+- `script.js` - app logic
 
-Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-
-Project Structure
-
-- "index.html" – Main application structure
-- "style.css" – Styling and layout
-- "script.js" – Application functionality
-
-How to Run
-
-1. Download or clone this repository.
-2. Open the project folder.
-3. Run "index.html" in your web browser.
-
-Internship
-
-Organization: CodeAlpha
-Program: App Development Internship
-Task: Task 1 – Flashcard Quiz App
+## Author
+Hafiza Zainab Fuzail
