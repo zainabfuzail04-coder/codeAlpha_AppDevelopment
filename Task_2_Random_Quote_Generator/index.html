@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6fc">
+  <meta name="description" content="QuoteFlow - Your daily source of inspiration, wisdom and motivation.">
+  <title>QuoteFlow | Inspiration Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">“</div>
+      <div>
+        <h2>QuoteFlow</h2>
+        <span>YOUR DAILY INSPIRATION</span>
+      </div>
+    </div>
+
+    <div class="nav-label">MENU</div>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="overview">
+        <span class="nav-icon">⌂</span>
+        <span>Overview</span>
+      </button>
+
+      <button class="nav-link" data-page="explore">
+        <span class="nav-icon">⌕</span>
+        <span>Explore Quotes</span>
+      </button>
+
+      <button class="nav-link" data-page="categories">
+        <span class="nav-icon">▦</span>
+        <span>Categories</span>
+      </button>
+
+      <button class="nav-link" data-page="favorites">
+        <span class="nav-icon">♡</span>
+        <span>Favorites</span>
+        <span class="nav-count" id="sidebar-fav-count">0</span>
+      </button>
+
+      <button class="nav-link" data-page="collection">
+        <span class="nav-icon">▤</span>
+        <span>My Collection</span>
+      </button>
+    </nav>
+
+    <div class="nav-label second-label">PREFERENCES</div>
+
+    <nav class="navigation">
+      <button class="nav-link" data-page="settings">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-message">
+        <span class="message-icon">✦</span>
+        <h4>A little inspiration</h4>
+        <p>can make a big difference.</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">Q</div>
+        <div class="profile-info">
+          <strong>Guest User</strong>
+          <span>Inspiration seeker</span>
+        </div>
+        <span class="profile-dots">•••</span>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN AREA -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Pages <span>/</span> <strong id="breadcrumb-title">Overview</strong></div>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="global-search" placeholder="Search quotes, authors...">
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme">☾</button>
+
+        <div class="top-avatar">Q</div>
+      </div>
+    </header>
+
+
+    <!-- OVERVIEW PAGE -->
+    <section class="page active" id="overview-page">
+
+      <div class="welcome-section">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL INSPIRATION SPACE</p>
+          <h1>Good day, <span>Inspiration seeker.</span></h1>
+          <p class="welcome-description">
+            A little wisdom can change your whole day.
+            Discover words that inspire you to grow.
+          </p>
+        </div>
+
+        <div class="date-card">
+          <span>✧ TODAY'S INSPIRATION</span>
+          <strong id="today-date">Your daily moment</strong>
+        </div>
+      </div>
+
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon purple">♡</div>
+          <div>
+            <p>Saved Quotes</p>
+            <h2 id="stat-favorites">0</h2>
+            <span>Your favorite words</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon peach">✧</div>
+          <div>
+            <p>Quotes Explored</p>
+            <h2 id="stat-explored">0</h2>
+            <span>Moments of inspiration</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">▦</div>
+          <div>
+            <p>Categories</p>
+            <h2 id="stat-categories">6</h2>
+            <span>Topics to discover</span>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- FEATURED QUOTE -->
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A MOMENT OF WISDOM</p>
+          <h2>Quote of the Day</h2>
+        </div>
+        <span class="today-badge">✦ DAILY PICK</span>
+      </div>
+
+      <article class="featured-card">
+
+        <div class="featured-decoration">“</div>
+
+        <div class="featured-content">
+          <span class="quote-label">TODAY'S THOUGHT</span>
+
+          <p class="featured-quote" id="quote-text">
+            The secret of getting ahead is getting started.
+          </p>
+
+          <div class="featured-author">
+            <span class="author-line"></span>
+            <span id="quote-author">Mark Twain</span>
+          </div>
+
+          <div class="featured-actions">
+            <button class="primary-btn" id="new-quote-btn">
+              <span>↻</span> New Quote
+            </button>
+
+            <button class="outline-btn" id="favorite-btn">
+              <span id="favorite-icon">♡</span>
+              <span id="favorite-label">Save to Favorites</span>
+            </button>
+
+            <button class="copy-featured-btn" id="copy-btn">
+              ▢ Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="featured-side">
+          <div class="sun-art">
+            <div class="sun-circle"></div>
+            <div class="sun-horizon"></div>
+            <div class="sun-book">⌑</div>
+          </div>
+          <p>Daily Inspiration</p>
+          <span>Take a moment. Reflect. Begin again.</span>
+        </div>
+
+      </article>
+
+
+      <!-- CATEGORIES -->
+      <div class="section-heading categories-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR INSPIRATION</p>
+          <h2>Explore Categories</h2>
+        </div>
+        <button class="text-link" data-goto="categories">View all →</button>
+      </div>
+
+      <div class="category-grid">
+
+        <button class="category-card" data-category="Motivation">
+          <span class="category-icon motivation-icon">✦</span>
+          <strong>Motivation</strong>
+          <small>Keep moving forward</small>
+        </button>
+
+        <button class="category-card" data-category="Success">
+          <span class="category-icon success-icon">↗</span>
+          <strong>Success</strong>
+          <small>Dream. Believe. Achieve.</small>
+        </button>
+
+        <button class="category-card" data-category="Life">
+          <span class="category-icon life-icon">☼</span>
+          <strong>Life</strong>
+          <small>Find meaning in moments</small>
+        </button>
+
+        <button class="category-card" data-category="Wisdom">
+          <span class="category-icon wisdom-icon">✧</span>
+          <strong>Wisdom</strong>
+          <small>Words worth remembering</small>
+        </button>
+
+      </div>
+
+
+      <!-- MOOD SECTION -->
+      <div class="section-heading mood-heading">
+        <div>
+          <p class="eyebrow">HOW ARE YOU FEELING?</p>
+          <h2>Explore by Mood</h2>
+        </div>
+      </div>
+
+      <div class="mood-grid">
+
+        <button class="mood-card mood-one" data-category="Motivation">
+          <span>✦</span>
+          <div>
+            <strong>Stay Motivated</strong>
+            <small>Find your inner drive</small>
+          </div>
+          <span class="mood-arrow">↗</span>
+        </button>
+
+        <button class="mood-card mood-two" data-category="Peace">
+          <span>☼</span>
+          <div>
+            <strong>Find Calm</strong>
+            <small>Slow down and breathe</small>
+          </div>
+          <span class="mood-arrow">↗</span>
+        </button>
+
+        <button class="mood-card mood-three" data-category="Success">
+          <span>✧</span>
+          <div>
+            <strong>Think Bigger</strong>
+            <small>Unlock new possibilities</small>
+          </div>
+          <span class="mood-arrow">↗</span>
+        </button>
+
+      </div>
+
+
+      <!-- RECENT QUOTES -->
+      <div class="section-heading recent-heading">
+        <div>
+          <p class="eyebrow">YOUR INSPIRATION JOURNEY</p>
+          <h2>Recently Viewed</h2>
+        </div>
+        <button class="text-link" data-goto="explore">Explore more →</button>
+      </div>
+
+      <div class="recent-list" id="recent-list"></div>
+
+      <footer class="app-footer">
+        <span>QuoteFlow © 2026</span>
+        <span>Made for moments of inspiration ✦</span>
+      </footer>
+
+    </section>
+
+
+    <!-- EXPLORE PAGE -->
+    <section class="page" id="explore-page">
+
+      <div class="page-heading">
+        <p class="eyebrow">DISCOVER SOMETHING NEW</p>
+        <h1>Explore Quotes</h1>
+        <p>Find the right words for every moment.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box page-search">
+          <span>⌕</span>
+          <input type="search" id="explore-search" placeholder="Search quote or author...">
+        </div>
+
+        <select id="explore-filter">
+          <option value="All">All Categories</option>
+          <option value="Motivation">Motivation</option>
+          <option value="Success">Success</option>
+          <option value="Life">Life</option>
+          <option value="Wisdom">Wisdom</option>
+          <option value="Peace">Peace</option>
+          <option value="Happiness">Happiness</option>
+        </select>
+      </div>
+
+      <div class="quote-grid" id="explore-grid"></div>
+
+    </section>
+
+
+    <!-- CATEGORIES PAGE -->
+    <section class="page" id="categories-page">
+
+      <div class="page-heading">
+        <p class="eyebrow">BROWSE BY TOPIC</p>
+        <h1>Categories</h1>
+        <p>Explore collections of meaningful thoughts.</p>
+      </div>
+
+      <div class="category-grid full-categories">
+
+        <button class="category-card" data-category="Motivation">
+          <span class="category-icon motivation-icon">✦</span>
+          <strong>Motivation</strong>
+          <small>Keep moving forward</small>
+        </button>
+
+        <button class="category-card" data-category="Success">
+          <span class="category-icon success-icon">↗</span>
+          <strong>Success</strong>
+          <small>Dream. Believe. Achieve.</small>
+        </button>
+
+        <button class="category-card" data-category="Life">
+          <span class="category-icon life-icon">☼</span>
+          <strong>Life</strong>
+          <small>Find meaning in moments</small>
+        </button>
+
+        <button class="category-card" data-category="Wisdom">
+          <span class="category-icon wisdom-icon">✧</span>
+          <strong>Wisdom</strong>
+          <small>Words worth remembering</small>
+        </button>
+
+        <button class="category-card" data-category="Peace">
+          <span class="category-icon peace-icon">❋</span>
+          <strong>Peace</strong>
+          <small>Find your calm</small>
+        </button>
+
+        <button class="category-card" data-category="Happiness">
+          <span class="category-icon happy-icon">☀</span>
+          <strong>Happiness</strong>
+          <small>Celebrate little things</small>
+        </button>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECTED COLLECTION</p>
+          <h2 id="category-title">All Quotes</h2>
+        </div>
+      </div>
+
+      <div class="quote-grid" id="category-grid"></div>
+
+    </section>
+
+
+    <!-- FAVORITES PAGE -->
+    <section class="page" id="favorites-page">
+
+      <div class="page-heading">
+        <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+        <h1>Favorite Quotes ♡</h1>
+        <p>All the words you want to remember.</p>
+      </div>
+
+      <div class="collection-summary">
+        <div class="stat-icon purple">♡</div>
+        <div>
+          <strong id="favorite-page-count">0 Saved Quotes</strong>
+          <p>Your favorite words, all in one place.</p>
+        </div>
+      </div>
+
+      <div class="quote-grid" id="favorites-grid"></div>
+
+    </section>
+
+
+    <!-- MY COLLECTION PAGE -->
+    <section class="page" id="collection-page">
+
+      <div class="page-heading">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>My Collection</h1>
+        <p>Revisit the quotes you've discovered.</p>
+      </div>
+
+      <div class="quote-grid" id="collection-grid"></div>
+
+    </section>
+
+
+    <!-- SETTINGS PAGE -->
+    <section class="page" id="settings-page">
+
+      <div class="page-heading">
+        <p class="eyebrow">MAKE IT YOUR OWN</p>
+        <h1>Settings</h1>
+        <p>Customize your QuoteFlow experience.</p>
+      </div>
+
+      <div class="settings-card">
+
+        <div class="setting-row">
+          <div>
+            <strong>Appearance</strong>
+            <p>Switch between light and dark mode.</p>
+          </div>
+          <button class="setting-button" id="settings-theme-btn">Toggle Theme</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Keyboard Shortcut</strong>
+            <p>Press Space to generate a new quote on the Overview page.</p>
+          </div>
+          <kbd>SPACE</kbd>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Clear Recently Viewed</strong>
+            <p>Remove your browsing history of quotes.</p>
+          </div>
+          <button class="setting-button danger-button" id="clear-history-btn">Clear History</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Reset Application Data</strong>
+            <p>Clear saved favorites and recently viewed quotes.</p>
+          </div>
+          <button class="setting-button danger-button" id="reset-data-btn">Reset Data</button>
+        </div>
+
+      </div>
+
+      <div class="about-card">
+        <div class="brand-icon">“</div>
+        <h2>About QuoteFlow</h2>
+        <p>
+          QuoteFlow is a Random Quote Generator designed to bring
+          inspiration, wisdom and positive thoughts into your everyday life.
+        </p>
+        <span>HTML · CSS · JavaScript</span>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast"></div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

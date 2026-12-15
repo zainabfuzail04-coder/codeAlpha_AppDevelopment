@@ -1,35 +1,32 @@
-Task 2 – Random Quote Generator
+# 💬 Daily Quotes: Random Quote Generator
 
-Project Overview
+A clean, modern quote generator web app built as **Task 2** of the
+**CodeAlpha App Development Internship**.
 
-Random Quote Generator is a web application that displays inspirational and motivational quotes. Users can generate a new quote with a single click.
+## ✨ Features
+- Random quote on every app open
+- **New Quote** button always shows a different quote
+- Quote text and author displayed clearly
+- Glassmorphism card with animated gradient backgrounds
+- Copy to clipboard, share, and favorite quotes (saved in localStorage)
+- Quote counter and `Space` key shortcut
+- Fully responsive (mobile and desktop)
 
-Features
-
-- Generate random quotes
-- Simple and user-friendly interface
-- Attractive design
-- Easy interaction
-
-Technologies Used
-
+## 🛠️ Tech Stack
 - HTML5
-- CSS3
-- JavaScript
+- CSS3 (Flexbox, animations, backdrop-filter)
+- Vanilla JavaScript (no libraries)
 
-Project Structure
+## 🚀 How to Run
+1. Clone the repo:
+   `git clone https://github.com/<your-username>/CodeAlpha_QuoteGenerator.git`
+2. Open `index.html` in any browser.
 
-- "index.html" – Main application structure
-- "style.css" – Styling and layout
-- "script.js" – Application functionality
+## 📸 Live Demo
+https://<your-username>.github.io/CodeAlpha_QuoteGenerator/
 
-How to Run
+## 👤 Author
+**Your Name** · [LinkedIn](https://linkedin.com/in/your-profile)
 
-1. Open the project folder.
-2. Open "index.html" in your web browser.
-
-Internship
-
-Organization: CodeAlpha
-Program: App Development Internship
-Task: Task 2 – Random Quote Generator
+---
+Made with ❤️ during the CodeAlpha Internship
